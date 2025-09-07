@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation GitHub - Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f8fa;
+            color: #24292e;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(120deg, #6f42c1, #d73a49);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            margin-top: 0;
+        }
+        .command {
+            background: #f6f8fa;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 15px 0;
+            border-left: 4px solid #d73a49;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #d73a49;
+            font-weight: bold;
+        }
+        .step {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e1e4e8;
+        }
+        .step:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Formation GitHub</h1>
+        <p>Résolution des problèmes d'authentification</p>
+    </header>
+
+    <div class="container">
+        <div class="step">
+            <h2>Problème détecté : Erreur 403</h2>
+            <p>L'erreur <span class="error">"Permission denied to YURAA-ACADEMY"</span> indique que Git utilise les mauvaises informations d'authentification.</p>
+        </div>
+
+        <div class="step">
+            <h2>Solutions possibles :</h2>
+            
+            <h3>1. Vérifier la configuration Git</h3>
+            <div class="command">git config --global user.name "benjaminHessou"</div>
+            <div class="command">git config --global user.email "votre@email.com"</div>
+            
+            <h3>2. Utiliser un token d'accès GitHub</h3>
+            <p>Depuis 2021, GitHub requiert des tokens personnels au lieu des mots de passe.</p>
+            
+            <h3>3. Utiliser une connexion SSH</h3>
+            <div class="command">git remote set-url origin git@github.com:benjaminHessou/form.git</div>
+        </div>
+
+        <div class="step">
+            <h2>Commandes à exécuter :</h2>
+            <div class="command">git remote -v</div>
+            <p>Vérifie l'URL de votre dépôt distant</p>
+            
+            <div class="command">git remote set-url origin https://benjaminHessou:VOTRE_TOKEN@github.com/benjaminHessou/form.git</div>
+            <p>Remplacez VOTRE_TOKEN par votre token personnel GitHub</p>
+            
+            <div class="command">git push -u origin master</div>
+            <p>Tentez à nouveau de pousser votre code</p>
+        </div>
+    </div>
+
+    <script>
+        // Petit script pour illustrer le processus
+        document.addEventListener('DOMContentLoaded', function() {
+            const commands = document.querySelectorAll('.command');
+            commands.forEach((cmd, index) => {
+                cmd.addEventListener('click', function() {
+                    this.classList.toggle('success');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
